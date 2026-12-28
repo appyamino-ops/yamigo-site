@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YamiGo: Study Focus & AI Doubt — Download App</title>
+  <meta name="description" content="Focus timer, app blocker, AI doubt solver & offline PDF reader for students. Study Deep. Zero Distractions." />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F9;
+      --border: #E5E7EB;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: #EEF2FF;
+      --primary-text: #4F46E5;
+      --indus-accent: #F97316;
+      --text-main: #111827;
+      --text-body: #374151;
+      --text-muted: #6B7280;
+      --shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
+      --bar-bg: rgba(246, 247, 251, 0.9);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0E14;
+      --surface: #141923;
+      --surface-2: #1C2333;
+      --border: #232B3E;
+      --primary: #6366F1;
+      --primary-hover: #818CF8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-text: #A5B4FC;
+      --indus-accent: #FB923C;
+      --text-main: #F9FAFB;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+      --bar-bg: rgba(11, 14, 20, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Bar: Name Only (No App Logo) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-name {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+
+    [data-theme="dark"] .site-name {
+      color: #FFFFFF;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-body);
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    /* Indus Appstore Header Card */
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .app-logo-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1E1BF6;
+      box-shadow: 0 8px 20px rgba(30, 27, 246, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .app-logo-wrap img,
+    .app-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .app-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .app-dev {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-text);
+      margin-top: 3px;
+    }
+
+    .app-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Indus Stats Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+      padding: 12px 6px;
+      background: var(--surface-2);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .stat-item {
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stat-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Action Buttons (Indus Appstore Style) */
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .install-btn {
+      flex: 1;
+      min-width: 220px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .install-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .indus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #141414;
+      color: #FFFFFF;
+      border: 1.5px solid #F97316;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+    }
+
+    .pe-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #F97316;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Video + Screenshots Carousel (Indus Look) */
+    .media-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .media-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .media-track::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    /* Video Card in Carousel */
+    .video-card {
+      flex: 0 0 320px;
+      height: 230px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #111526 0%, #27226E 100%);
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+      cursor: pointer;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      color: #FFFFFF;
+    }
+
+    .video-badge {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #4F46E5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .video-card:hover .play-circle {
+      transform: scale(1.08);
+    }
+
+    .video-caption {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .video-caption span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Screenshot Cards in Carousel */
+    .shot-card {
+      flex: 0 0 136px;
+      height: 230px;
+      border-radius: 18px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Built-in UI Preview Fallback if PNGs aren't uploaded yet */
+    .shot-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 100%);
+      color: #111827;
+      text-align: center;
+    }
+
+    .shot-fallback.dark {
+      background: linear-gradient(180deg, #1E1B4B 0%, #0F172A 100%);
+      color: #F9FAFB;
+    }
+
+    .sf-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #4F46E5;
+      background: rgba(79, 70, 229, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+      align-self: center;
+    }
+
+    .shot-fallback.dark .sf-tag {
+      color: #A5B4FC;
+      background: rgba(165, 180, 252, 0.16);
+    }
+
+    .sf-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 5px solid #4F46E5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .sf-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .sf-desc {
+      font-size: 0.66rem;
+      opacity: 0.78;
+    }
+
+    /* Description & Feature List */
+    .desc-text {
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+
+    .more-features {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .more-features.open {
+      display: grid;
+      gap: 10px;
+    }
+
+    .feat-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.89rem;
+    }
+
+    .feat-box strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .toggle-desc-btn {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--primary-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+    }
+
+    /* Info Rows */
+    .info-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      font-size: 0.89rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .info-row span {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.84rem;
+    }
+
+    /* Modal for Video & Screenshot Preview */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 10, 16, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal video,
+    .modal img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 540px) {
+      .app-title { font-size: 1.22rem; }
+      .app-logo-wrap { width: 72px; height: 72px; border-radius: 18px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); row-gap: 12px; }
+      .stat-item:nth-child(2)::after { display: none; }
+      .video-card { flex: 0 0 270px; height: 210px; }
+      .shot-card { flex: 0 0 124px; height: 210px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation: Only App Name (No App Logo) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="site-name" href="index.html">YamiGo</a>
+      <div class="nav-actions">
+        <a class="nav-link" href="privacy.html">Privacy Policy</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle Theme" title="Dark / Light Mode">
+          <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Indus Appstore Style App Listing Header -->
+    <section class="store-card">
+      <div class="app-header">
+        <div class="app-logo-wrap">
+          <!-- Uses logo.png if uploaded, with exact inline fallback of your YamiGo logo -->
+          <img src="logo.png" alt="YamiGo App Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#1E1BF6"/>
+            <path d="M96 36C72 36 56 50 56 70C44 75 39 87 43 100C37 112 41 127 52 135C56 149 70 157 85 157H96V36Z" fill="#F8FAFC"/>
+            <path d="M104 36C128 36 144 50 144 70C156 75 161 87 157 100C163 112 159 127 148 135C144 149 130 157 115 157H104V36Z" fill="#F8FAFC"/>
+            <path d="M62 63L92 72V126L62 117V63Z" fill="none" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M67 57L92 65" stroke="#1E1B4B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M112 65C124 65 133 73 133 83C133 92 125 98 117 99M135 101C141 108 138 122 125 127" fill="none" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 97C86 94 90 94 92 97M108 97C110 94 114 94 116 97M93 107C98 112 103 112 107 107" fill="none" stroke="#1E1B4B" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M128 45C136 29 154 20 166 22C164 36 155 49 138 52Z" fill="#F8FAFC" stroke="#1E1B4B" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="100" y="185" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="25">yamigo</text>
+          </svg>
+        </div>
+
+        <div class="app-meta">
+          <h1 class="app-title">YamiGo: Study Focus &amp; AI Doubt</h1>
+          <div class="app-dev">YamiGo • Education</div>
+          <div class="app-sub">Study Deep. Zero Distractions. • Free</div>
+        </div>
+      </div>
+
+      <!-- App Stats Strip -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-val">4.9 ★</div>
+          <div class="stat-lbl">Student Rated</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">16.6 MB</div>
+          <div class="stat-lbl">App Size</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">3+</div>
+          <div class="stat-lbl">Rated for 3+</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">Offline</div>
+          <div class="stat-lbl">PDF &amp; Timer</div>
+        </div>
+      </div>
+
+      <!-- Install & PhonePe Indus Appstore Actions -->
+      <div class="cta-row">
+        <button class="install-btn" id="downloadBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Install App
+        </button>
+
+        <div class="indus-pill" title="Available on PhonePe Indus Appstore">
+          <span class="pe-dot">पे</span>
+          <span>PhonePe Appstore</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video & Screenshots Gallery (Indus Appstore Carousel) -->
+    <section class="store-card">
+      <div class="sec-head">
+        <h2>Preview &amp; Screenshots</h2>
+        <span class="sec-hint">Swipe →</span>
+      </div>
+
+      <div class="media-track">
+        <!-- Promo Video Slot -->
+        <div class="video-card" id="openVideoBtn" role="button" tabindex="0" aria-label="Play YamiGo Promo Video">
+          <span class="video-badge">PROMO VIDEO • 0:08</span>
+          <div class="play-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </div>
+          <div class="video-caption">
+            YamiGo App Walkthrough
+            <span>Focus Timer • AI Doubt Solver • Insights</span>
+          </div>
+        </div>
+
+        <!-- Screenshot 1: Focus Timer -->
+        <div class="shot-card" data-shot="screenshot1.png" data-title="Focus Z Pomodoro Timer">
+          <img src="screenshot1.png" alt="Focus Z Timer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="shot-fallback" style="display:none;">
+            <span class="sf-tag">FOCUS Z</span>
+            <div class="sf-ring">25:00</div>
+            <div>
+              <div class="sf-title">Deep Focus</div>
+              <div class="sf-desc">App Shield &amp; Study Sounds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screenshot 2: AI Doubt Solver -->
+        <div class="shot-card" data-shot="screenshot2.png" data-title="Doubt AI Step-by-Step Solver">
+          <img src="screenshot2.png" alt="Doubt AI Solver" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="shot-fallback dark" style="display:none;">
+            <span class="sf-tag">DOUBT AI</span>
+            <div class="sf-title" style="font-size:0.95rem;">Instant Answers</div>
+            <div class="sf-desc">Step-by-step Physics, Chemistry &amp; Biology + 1-Tap PDF Export</div>
+          </div>
+        </div>
+
+        <!-- Screenshot 3: Daily Study Planner -->
+        <div class="shot-card" data-shot="screenshot3.png" data-title="Daily Study Planner">
+          <img src="screenshot3.png" alt="Daily Study Planner" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="shot-fallback" style="display:none;">
+            <span class="sf-tag">PLANNER</span>
+            <div class="sf-title" style="font-size:0.95rem;">Stay on Track</div>
+            <div class="sf-desc">Subject tasks &amp; exam countdown</div>
+          </div>
+        </div>
+
+        <!-- Screenshot 4: Offline Library -->
+        <div class="shot-card" data-shot="screenshot4.png" data-title="Offline HD PDF Reader">
+          <img src="screenshot4.png" alt="Smart Offline Library" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="shot-fallback dark" style="display:none;">
+            <span class="sf-tag">LIBRARY</span>
+            <div class="sf-title" style="font-size:0.95rem;">Read Offline</div>
+            <div class="sf-desc">Zero-gap PDF viewer, highlighter &amp; AI Explain</div>
+          </div>
+        </div>
+
+        <!-- Screenshot 5: Study Insights -->
+        <div class="shot-card" data-shot="screenshot5.png" data-title="Study Insights & Streaks">
+          <img src="screenshot5.png" alt="Study Insights" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="shot-fallback" style="display:none;">
+            <span class="sf-tag">INSIGHTS</span>
+            <div class="sf-title" style="font-size:0.95rem;">Track Progress</div>
+            <div class="sf-desc">7D &amp; 30D subject focus charts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About This App (Indus Appstore Expandable Description) -->
+    <section class="store-card">
+      <div class="sec-head">
+        <h2>About this app</h2>
+      </div>
+
+      <p class="desc-text">
+        <strong>Study Deep. Zero Distractions.</strong> YamiGo is an all-in-one, distraction-free study companion built to help students stay consistent, solve doubts instantly, and revise faster—online or offline. Whether you are preparing for NEET, JEE, or board exams, YamiGo brings your timer, notes, planner, and AI tutor into one clean workspace.
+      </p>
+
+      <div class="more-features" id="moreFeatures">
+        <div class="feat-box">
+          <strong>⏱️ Focus Z — Deep Focus Timer &amp; App Shield</strong>
+          Study with Pomodoro, Custom, or Infinite timers, block distracting apps during active sessions, and stay locked in with ambient study sounds.
+        </div>
+        <div class="feat-box">
+          <strong>✨ Doubt AI — Instant Step-by-Step Doubt Solver</strong>
+          Ask any question in Physics, Chemistry, Biology, or Math and export clean A4 PDF solutions with a single tap for offline revision.
+        </div>
+        <div class="feat-box">
+          <strong>📚 Smart Offline Library &amp; HD PDF Reader</strong>
+          Read NCERTs, MCQ banks, and notes offline with zero-gap rendering, highlights, pen annotations, and inline AI Explain.
+        </div>
+        <div class="feat-box">
+          <strong>📊 Study Insights &amp; Dark / Light Mode</strong>
+          Track daily focus minutes, subject-wise progress, and switch seamlessly between Dark Mode and Light Mode.
+        </div>
+      </div>
+
+      <button class="toggle-desc-btn" id="toggleDescBtn" type="button">Read more ▾</button>
+
+      <div class="tag-row">
+        <span class="tag-pill">Education</span>
+        <span class="tag-pill">Pomodoro Timer</span>
+        <span class="tag-pill">AI Doubt Solver</span>
+        <span class="tag-pill">Offline PDF Reader</span>
+        <span class="tag-pill">NEET &amp; JEE Prep</span>
+      </div>
+    </section>
+
+    <!-- App Info, Privacy & Support -->
+    <section class="store-card">
+      <div class="sec-head">
+        <h2>App Info &amp; Support</h2>
+      </div>
+
+      <div class="info-grid">
+        <a class="info-row" href="privacy.html">
+          <div>Privacy Policy</div>
+          <span>View Policy →</span>
+        </a>
+        <a class="info-row" href="mailto:support.yamigo@gmail.com">
+          <div>Developer Support</div>
+          <span>support.yamigo@gmail.com</span>
+        </a>
+        <div class="info-row">
+          <div>Version &amp; Compatibility</div>
+          <span>v1.0.0 • Android 8.0+</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 YamiGo • Nanded, Maharashtra, India
+    </footer>
+
+  </main>
+
+  <!-- Video & Screenshot Lightbox Modal -->
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close Preview">✕</button>
+      <div id="modalTitle" style="font-weight:800; color:var(--text-main); font-size:1rem;">YamiGo Preview</div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Dark & Light Mode
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const moonIcon = document.getElementById('moonIcon');
+    const sunIcon = document.getElementById('sunIcon');
+
+    function setTheme(mode) {
+      if (mode === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        moonIcon.style.display = 'none';
+        sunIcon.style.display = 'block';
+      } else {
+        root.removeAttribute('data-theme');
+        moonIcon.style.display = 'block';
+        sunIcon.style.display = 'none';
+      }
+      localStorage.setItem('yamigo-home-theme', mode);
+    }
+
+    const savedTheme = localStorage.getItem('yamigo-home-theme');
+    if (savedTheme) setTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Expandable Description
+    const toggleDescBtn = document.getElementById('toggleDescBtn');
+    const moreFeatures = document.getElementById('moreFeatures');
+    toggleDescBtn.addEventListener('click', () => {
+      const isOpen = moreFeatures.classList.toggle('open');
+      toggleDescBtn.textContent = isOpen ? 'Show less ▴' : 'Read more ▾';
+    });
+
+    // Modal Handlers (Promo Video & Screenshots)
+    const modal = document.getElementById('previewModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      modalBody.innerHTML = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Promo Video Button (plays promo.mp4 if uploaded, or shows interactive app highlight)
+    document.getElementById('openVideoBtn').addEventListener('click', () => {
+      openModal(
+        'YamiGo — Official App Preview',
+        `<video controls autoplay playsinline src="promo.mp4" onerror="this.outerHTML='<div style=\\'padding:28px 16px; margin-top:12px; border-radius:16px; background:linear-gradient(135deg,#4F46E5,#1E1B4B); color:#fff;\\'><div style=\\'font-size:1.3rem; font-weight:800; margin-bottom:6px;\\'>Study Deep. Zero Distractions.</div><p style=\\'font-size:0.9rem; opacity:0.9;\\'>Focus Z Timer • App Shield Blocker • Doubt AI Solver • Offline PDF Reader</p></div>'"></video>`
+      );
+    });
+
+    // Screenshot Click Preview
+    document.querySelectorAll('.shot-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const src = card.getAttribute('data-shot');
+        const title = card.getAttribute('data-title');
+        openModal(
+          title,
+          `<img src="${src}" alt="${title}" onerror="this.outerHTML='<div style=\\'padding:32px 16px; margin-top:12px; border-radius:16px; background:var(--surface-2); color:var(--text-main); font-weight:700;\\'>${title}</div>'" />`
+        );
+      });
+    });
+
+    // Install App Action
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      openModal(
+        'Get YamiGo on PhonePe Appstore',
+        `<div style="padding:20px 12px; text-align:center;">
+          <p style="font-size:0.94rem; color:var(--text-body); margin-bottom:16px;">
+            Search <strong>YamiGo</strong> on the <strong>PhonePe Indus Appstore</strong> to install the official Android release (16.6 MB).
+          </p>
+          <a href="https://www.indusappstore.com/" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#4F46E5; color:#fff; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:12px;">
+            Open Indus Appstore
+          </a>
+        </div>`
+      );
+    });
+  </script>
+</body>
+</html>
